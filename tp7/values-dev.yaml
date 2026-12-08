@@ -1,0 +1,12 @@
+# Environnement de developpement : 1 replica, 1Gi
+api:
+  replicas: 1
+
+frontend:
+  replicas: 1
+
+postgres:
+  storage: 1Gi
+
+gateway:
+  hostname: dev.localhost

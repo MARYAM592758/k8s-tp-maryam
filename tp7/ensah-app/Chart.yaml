@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ensah-app
+description: Application 3-tiers ENSAH (frontend nginx -> API Flask -> PostgreSQL) exposee par la Gateway API
+type: application
+version: 0.1.0
+appVersion: "1.0"
