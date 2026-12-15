@@ -1,0 +1,41 @@
+name: ci-api
+on:
+  push:
+    branches: [main]
+    paths: ["api/**"]
+permissions:
+  contents: write
+  packages: write
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests de l'API
+        working-directory: api
+        run: |
+          pip install flask pytest "psycopg[binary]"
+          python -m pytest -v
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./api
+          push: true
+          tags: ghcr.io/maryam592758/ensah-api:${{ github.sha }}
+
+      - name: Mettre à jour le tag dans le chart
+        run: |
+          yq -i '.api.image.tag = strenv(GITHUB_SHA)' ensah-app/values-dev.yaml
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git commit -am "ci: api ${GITHUB_SHA::7}"
+          git push

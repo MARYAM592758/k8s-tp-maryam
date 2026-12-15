@@ -1,0 +1,15 @@
+# Environnement de developpement : 1 replica, 1Gi
+api:
+  replicas: 1
+  image:
+    repository: ghcr.io/maryam592758/ensah-api
+    tag: "init"
+
+frontend:
+  replicas: 1
+
+postgres:
+  storage: 1Gi
+
+gateway:
+  hostname: dev.localhost

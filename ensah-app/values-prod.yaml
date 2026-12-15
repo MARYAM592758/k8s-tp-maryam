@@ -1,0 +1,25 @@
+# Environnement de production : 3 replicas, 5Gi, limites plus hautes
+api:
+  replicas: 3
+  image:
+    repository: ghcr.io/maryam592758/ensah-api
+    tag: "init"
+  resources:
+    requests: { cpu: 200m, memory: 256Mi }
+    limits:   { cpu: "1", memory: 512Mi }
+
+frontend:
+  replicas: 2
+  resources:
+    requests: { cpu: 100m, memory: 64Mi }
+    limits:   { cpu: 500m, memory: 128Mi }
+
+postgres:
+  storage: 5Gi
+  password: Pr0d-Ensah-2026
+  resources:
+    requests: { cpu: 250m, memory: 256Mi }
+    limits:   { cpu: "1", memory: 1Gi }
+
+gateway:
+  hostname: prod.localhost

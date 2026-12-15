@@ -1,0 +1,4 @@
+Release {{ .Release.Name }} installee dans le namespace {{ .Release.Namespace }}.
+  API      : {{ .Values.api.replicas }} replica(s), image {{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}
+  Stockage : {{ .Values.postgres.storage }} pour PostgreSQL
+Acces (port-forward du Gateway sur 8888) : http://{{ .Values.gateway.hostname }}:8888
