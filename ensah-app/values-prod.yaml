@@ -3,7 +3,7 @@ api:
   replicas: 3
   image:
     repository: ghcr.io/maryam592758/ensah-api
-    tag: "905b0edcba7f231e3e66b6f2bff299b39e745c72"
+    tag: "c897b49a09932af3b32713a4ee51de9aa585d92f"
   resources:
     requests: { cpu: 200m, memory: 256Mi }
     limits:   { cpu: "1", memory: 512Mi }
