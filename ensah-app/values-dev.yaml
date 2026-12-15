@@ -3,7 +3,7 @@ api:
   replicas: 1
   image:
     repository: ghcr.io/maryam592758/ensah-api
-    tag: "ad09384bfe1a6997a9bd2cca6ab32290fd8354b3"
+    tag: "c897b49a09932af3b32713a4ee51de9aa585d92f"
 frontend:
   replicas: 1
 postgres:
